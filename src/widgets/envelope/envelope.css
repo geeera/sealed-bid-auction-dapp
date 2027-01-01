@@ -1,0 +1,20 @@
+:host { display: block; color: #fff; }
+.body { position: relative; aspect-ratio: 1.5; margin: 0 0 14px; perspective: 900px; filter: drop-shadow(0 12px 0 var(--deep)); }
+.letter { position: absolute; inset: 6% 6% 10%; display: flex; justify-content: center; align-items: start; gap: 8px; padding-top: 5%; border-radius: 8px; background: var(--brass); color: var(--ink); opacity: 0; transition: transform .5s .28s cubic-bezier(.2, 1.3, .4, 1), opacity .1s .25s; }
+.letter strong { font-size: clamp(30px, 3.4vw, 48px); line-height: 1; font-weight: 850; }
+.letter span { font-weight: 650; }
+.front { position: absolute; inset: 0; display: grid; align-items: end; padding: 12px 14px; border-radius: 10px; background: linear-gradient(33.7deg, transparent 50%, #ffc1df 50.3%) 0 0 / 50% 100% no-repeat, linear-gradient(-33.7deg, transparent 50%, #ffc1df 50.3%) 100% 0 / 50% 100% no-repeat, var(--paper); color: var(--ink); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
+.front code { font: 500 13px/1.2 ui-monospace, monospace; color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.flap { position: absolute; inset: 0 0 auto; height: 62%; background: var(--flap); clip-path: polygon(0 0, 100% 0, 54% 94%, 50% 100%, 46% 94%); border-radius: 10px 10px 0 0; transform-origin: top; transition: transform .35s ease-in; }
+.wax { position: absolute; left: 50%; top: 58%; width: 21%; aspect-ratio: 1; translate: -50% -50%; border-radius: 47% 53% 50% 50% / 52% 48% 54% 46%; background: radial-gradient(circle at 50% 50%, transparent 0 38%, #8d0047 39% 45%, transparent 46%), radial-gradient(circle at 34% 28%, #ff4da5, #c40066 60%); animation: stamp .3s ease-out; }
+.crack { animation: crack .3s ease-in forwards; }
+.open .letter { opacity: 1; transform: translateY(-24%); }
+.open .flap { transform: rotateX(180deg) scaleY(.5); background: #ffc1df; z-index: -1; }
+.winner { animation: win .6s ease-in-out; }
+.empty { filter: none; }
+.empty .front { inset: 0; place-items: center; padding: 10px; border: 3px dashed #ffb3da; background: none; clip-path: none; color: #fff; font-weight: 650; text-align: center; }
+.empty .flap { display: none; }
+h2 { font-size: 24px; line-height: 1.15; font-weight: 800; }
+@keyframes stamp { from { opacity: 0; scale: 2.2; } }
+@keyframes crack { to { opacity: 0; scale: 1.5; rotate: 30deg; } }
+@keyframes win { 40% { transform: translateY(-16px) rotate(-2deg); } }

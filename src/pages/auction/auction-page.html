@@ -1,0 +1,45 @@
+<header>
+  <div>
+    <p>Pet project. The lot is made up and no real money is used.</p>
+    <h1>One bell, four secret bids</h1>
+    <p class="intro">Every bid is sealed until bidding closes. The highest bidder wins and pays the second-highest price.</p>
+  </div>
+  <app-lot />
+</header>
+<main>
+  <div class="envelopes">
+    @for (bid of store.envelopes(); track bid.name) { <app-envelope [bid]="bid" /> }
+    @empty { <p class="loading">Starting a blockchain in your browser…</p> }
+  </div>
+  <section aria-live="polite" [attr.aria-busy]="store.isBusy()">
+    @switch (store.phase()) {
+      @case ('bidding') {
+        @if (hasBid()) {
+          <div class="text"><h2>Your bid is sealed</h2><p>The chain knows a hash and a deposit. Nobody can read the amount, and you can no longer change it.</p></div>
+          <button type="button" [disabled]="store.isBusy()" (click)="store.closeBidding()">Skip to the opening</button>
+        } @else {
+          <div class="text"><h2>What is the bell worth to you?</h2><p>Bids start at 1 ETH. A larger deposit hides how much you bid, and the rest comes back.</p></div>
+          <app-place-bid />
+        }
+      }
+      @case ('opening') {
+        @if (isOpened()) {
+          <div class="text"><h2>Your envelope is open</h2><p>The contract compared the amount and the secret with your seal. Marko has not opened his envelope yet.</p></div>
+        } @else {
+          <div class="text"><h2>Time to open the envelopes</h2><p>An envelope left sealed cannot win and costs a tenth of its deposit.</p></div>
+          <button type="button" [disabled]="store.isBusy()" (click)="store.openYours()">Open my envelope</button>
+        }
+        <button type="button" [class.quiet]="!isOpened()" [disabled]="store.isBusy()" (click)="store.finish()">Skip to the result</button>
+      }
+      @case ('settled') {
+        <div class="text">
+          <h2>{{ outcome() }}</h2>
+          <p>{{ hasCredit() ? 'The contract holds ' + credit() + ' ETH for you.' : 'Your money is back in your wallet.' }}</p>
+        </div>
+        @if (hasCredit()) { <button type="button" [disabled]="store.isBusy()" (click)="store.withdraw()">Withdraw {{ credit() }} ETH</button> }
+        <button type="button" [class.quiet]="hasCredit()" [disabled]="store.isBusy()" (click)="store.start()">New auction</button>
+      }
+    }
+    @if (store.error(); as error) { <p class="error" role="alert">{{ error }}</p> }
+  </section>
+</main>

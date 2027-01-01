@@ -1,0 +1,39 @@
+{
+  "name": "sealed-bid-auction-dapp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "start": "npm run compile && ng serve",
+    "build": "npm run compile && ng build",
+    "test": "npm run compile && vitest run",
+    "typecheck": "npm run compile && tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@ethereumjs/vm": "10.2.0",
+    "@ethereumjs/common": "10.2.0",
+    "@ethereumjs/tx": "10.2.0",
+    "@ethereumjs/util": "10.2.0",
+    "@ethereumjs/block": "10.2.0",
+    "@fontsource-variable/anybody": "5",
+    "rxjs": "7",
+    "tslib": "2",
+    "viem": "2.58.19"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
+    "solc": "0.8.39",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22.22.3"
+  }
+}
